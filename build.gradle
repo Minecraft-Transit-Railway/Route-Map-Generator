@@ -1,0 +1,29 @@
+plugins {
+	id "java"
+}
+
+group "org.mtr.map"
+version rootProject.properties.version
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation "it.unimi.dsi:fastutil:+"
+	implementation "commons-io:commons-io:2.+"
+	compileOnly "com.google.code.findbugs:jsr305:+"
+}
+
+java {
+	toolchain {
+		languageVersion.set(JavaLanguageVersion.of(21))
+	}
+	withSourcesJar()
+	withJavadocJar()
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+	preserveFileTimestamps = false
+	reproducibleFileOrder = true
+}
